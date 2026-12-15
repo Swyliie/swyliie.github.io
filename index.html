@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title data-i18n="page_title">Camille Monier — Illustratrice 2D &amp; Game Art</title>
+
+  <!-- Chargement unique depuis Google Fonts (Story Script + Plus Jakarta Sans, avec secours système en CSS) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600&family=Story+Script&display=swap" rel="stylesheet">
+
+  <!-- Feuille de style locale en chemin relatif -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Rideau de fleurs piloté en direct et avec inertie par le scroll (type Tenztan), au premier plan -->
+  <div class="transition-stage" id="transition-stage" aria-hidden="true"></div>
+
+  <!-- Header fixe : placé en arrière-plan du rideau de fleurs pour une transition parfaitement nette -->
+  <header class="site-header" id="site-header">
+    <div class="header-inner">
+      <a href="#accueil" class="brand-logo" id="header-brand" aria-label="Retour à l'accueil" data-i18n-aria="aria_home">
+        <span>Camille Monier</span>
+        <svg class="brand-star" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <path fill="currentColor" d="M12 1.5L14.65 9.35L22.5 12L14.65 14.65L12 22.5L9.35 14.65L1.5 12L9.35 9.35L12 1.5Z"/>
+        </svg>
+      </a>
+
+      <!-- Actions regroupant la navigation, le bouton de langue et le bouton menu mobile -->
+      <div class="header-actions">
+        <nav class="primary-nav" id="primary-nav" aria-label="Navigation principale" data-i18n-aria="aria_nav">
+          <ul class="nav-list">
+            <li><a href="#accueil" class="nav-link is-active" data-section="accueil" data-i18n="nav_home">Accueil</a></li>
+            <li><a href="#galerie" class="nav-link" data-section="galerie" data-i18n="nav_gallery">Galerie</a></li>
+            <li><a href="#contact" class="nav-link" data-section="contact" data-i18n="nav_contact">Contact</a></li>
+          </ul>
+        </nav>
+
+        <!-- Bouton de bascule FR / EN -->
+        <button
+          type="button"
+          class="lang-toggle"
+          id="lang-toggle"
+          aria-label="Switch language to English"
+          title="Traduire en anglais / Translate to French"
+        >
+          <span class="lang-pill is-current" data-lang-label="fr">FR</span>
+          <span class="lang-sep" aria-hidden="true">/</span>
+          <span class="lang-pill" data-lang-label="en">EN</span>
+        </button>
+
+        <!-- Bouton menu pour téléphone -->
+        <button
+          type="button"
+          class="menu-toggle"
+          id="menu-toggle"
+          aria-expanded="false"
+          aria-controls="primary-nav"
+          aria-label="Ouvrir le menu"
+          data-i18n-aria="aria_menu_open"
+        >
+          <span class="menu-label" data-i18n="menu_label">Menu</span>
+          <span class="menu-bars" aria-hidden="true">
+            <span></span>
+            <span></span>
+          </span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Contenu principal : piste de défilement naturelle + scène fixe synchronisée -->
+  <main class="scroll-track" id="scroll-track">
+    <!-- Ancres réelles pour une navigation fluide au clic -->
+    <div id="accueil" class="scroll-anchor" aria-hidden="true"></div>
+    <div id="galerie" class="scroll-anchor" aria-hidden="true"></div>
+    <div id="contact" class="scroll-anchor" aria-hidden="true"></div>
+
+    <!-- Scène fixe qui affiche les sections en direct selon l'avancement du scroll -->
+    <div class="sections-viewport">
+      <!-- Section 1 : Accueil avec vidéo locale en arrière-plan et scintillements étoilés fluides -->
+      <section class="page-section section-hero is-visible" data-section-id="accueil" aria-label="Accueil" data-i18n-aria="nav_home">
+        <div class="hero-video-wrapper" aria-hidden="true">
+          <video class="hero-video" autoplay muted loop playsinline>
+            <source src="media/fond-accueil.mp4" type="video/mp4">
+          </video>
+          <div class="hero-video-overlay"></div>
+        </div>
+
+        <!-- Scintillements d'étoiles discrets et fluides sur la page d'accueil -->
+        <div class="hero-sparkles" id="hero-sparkles" aria-hidden="true"></div>
+
+        <div class="hero-identity" id="hero-identity">
+          <h1 class="hero-name">
+            <span class="hero-first">Camille</span>
+            <span class="hero-last">Monier</span>
+          </h1>
+          <p class="hero-kicker" data-i18n="hero_role">Illustratrice 2D &amp; Game Art</p>
+        </div>
+      </section>
+
+      <!-- Section 2 : Galerie avec étoiles en arrière-plan et sphères givrées flottantes -->
+      <section class="page-section section-gallery" data-section-id="galerie" aria-label="Galerie" data-i18n-aria="nav_gallery" aria-hidden="true">
+        <!-- Scintillements d'étoiles en arrière-plan des sphères (coordonnées distinctes de l'accueil) -->
+        <div class="hero-sparkles gallery-sparkles" id="gallery-sparkles" aria-hidden="true"></div>
+
+        <div class="gallery-showcase">
+          <!-- Barre supérieure : Titre + Compteur + Catégories -->
+          <header class="showcase-header">
+            <div class="showcase-title-group">
+              <div class="showcase-eyebrow-row">
+                <span class="section-eyebrow">02 — <span data-i18n="gallery_eyebrow">Exposition</span></span>
+                <span class="showcase-counter" id="showcase-counter">01 / 06</span>
+              </div>
+              <h2 class="gallery-title" data-i18n="sec_gallery">Galerie</h2>
+            </div>
+
+            <!-- 4 Catégories (Illustration, Character Design, Concept Art, Commissions) -->
+            <div class="gallery-filters" id="gallery-filters" role="tablist" aria-label="Catégories de la galerie" data-i18n-aria="aria_gallery_filters">
+              <button type="button" class="filter-chip is-active" data-category="Illustration" role="tab" aria-selected="true">
+                <span data-i18n="cat_illustration">Illustration</span>
+                <span class="filter-count" data-count-for="Illustration">6</span>
+              </button>
+              <button type="button" class="filter-chip" data-category="Character Design" role="tab" aria-selected="false">
+                <span data-i18n="cat_chardesign">Character Design</span>
+                <span class="filter-count" data-count-for="Character Design">0</span>
+              </button>
+              <button type="button" class="filter-chip" data-category="Concept Art" role="tab" aria-selected="false">
+                <span data-i18n="cat_concept">Concept Art</span>
+                <span class="filter-count" data-count-for="Concept Art">0</span>
+              </button>
+              <button type="button" class="filter-chip" data-category="Animation" role="tab" aria-selected="false">
+                <span data-i18n="cat_animation">Animation</span>
+                <span class="filter-count" data-count-for="Animation">0</span>
+              </button>
+              <button type="button" class="filter-chip" data-category="Commissions" role="tab" aria-selected="false">
+                <span data-i18n="cat_commissions">Commissions</span>
+                <span class="filter-count" data-count-for="Commissions">1</span>
+              </button>
+            </div>
+          </header>
+
+          <!-- Piste horizontale défilante en maintenant le clic gauche enfoncé -->
+          <div class="frost-arena" id="frost-arena" role="tabpanel" aria-label="Galerie interactive" data-i18n-aria="aria_frost_arena">
+            <div class="frost-track" id="frost-track"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Section 3 : Contact -->
+      <section class="page-section section-contact" data-section-id="contact" aria-label="Contact" data-i18n-aria="nav_contact" aria-hidden="true">
+        <div class="hero-sparkles contact-sparkles" id="contact-sparkles" aria-hidden="true"></div>
+
+        <div class="contact-showcase">
+          <!-- Bande supérieure alignée à la même hauteur que la Galerie -->
+          <header class="showcase-header contact-top-header">
+            <div class="showcase-title-group">
+              <div class="showcase-eyebrow-row">
+                <span class="section-eyebrow">03 — <span data-i18n="contact_eyebrow">Collaboration</span></span>
+              </div>
+              <h2 class="gallery-title" data-i18n="sec_contact">Contact</h2>
+            </div>
+
+            <p class="contact-subtitle" data-i18n="contact_subtitle">
+              À la recherche d’un stage et d’une alternance.
+            </p>
+          </header>
+
+          <div class="contact-main-area">
+            <div class="contact-grid">
+              <!-- Colonne gauche : Grande carte CV interactive (1414 x 2000) qui change selon la langue -->
+              <div class="contact-cv-col">
+                <div class="cv-tilt-stage" id="cv-tilt-stage">
+                  <a
+                    href="media/cv-camille-monier.pdf"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="cv-tilt-card"
+                    id="cv-tilt-card"
+                    aria-label="Ouvrir / Télécharger le Curriculum Vitae"
+                    data-i18n-aria="contact_cv_cta"
+                  >
+                    <div class="cv-tilt-glare" aria-hidden="true"></div>
+
+                    <div class="cv-preview-sheet">
+                      <img
+                        src="media/cv-camille-monier.jpg"
+                        alt="Aperçu du CV de Camille Monier"
+                        class="cv-preview-img"
+                        id="cv-preview-img"
+                        onerror="this.style.display='none'; this.nextElementSibling.classList.add('is-visible');"
+                      >
+                      <div class="cv-preview-fallback" id="cv-preview-fallback">
+                        <span class="cv-fallback-star" aria-hidden="true">✦</span>
+                        <span class="cv-fallback-name">Camille Monier</span>
+                        <span class="cv-fallback-role" data-i18n="hero_role">Illustratrice 2D &amp; Game Art</span>
+                        <code class="cv-fallback-hint" id="cv-fallback-hint">media/cv-camille-monier.jpg</code>
+                      </div>
+                    </div>
+
+                    <div class="cv-card-footer">
+                      <div class="cv-card-meta">
+                        <h3 class="contact-card-title" data-i18n="contact_cv_title">Curriculum Vitae</h3>
+                        <span class="contact-card-tag">PDF</span>
+                      </div>
+                      <span class="contact-card-cta">
+                        <span data-i18n="contact_cv_cta">Ouvrir / Télécharger</span>
+                        <span aria-hidden="true">↗</span>
+                      </span>
+                    </div>
+                  </a>
+                </div>
+              </div>
+
+              <!-- Colonne droite : E-mail anti-bots + LinkedIn + ArtStation + Ko-Fi -->
+              <div class="contact-links-col">
+                <!-- E-mail (reconstitué uniquement sur action humaine) -->
+                <div class="contact-card contact-card-email">
+                  <div class="contact-card-top">
+                    <span class="contact-icon" aria-hidden="true">
+                      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="2" y="4" width="20" height="16" rx="3"/>
+                        <path d="M22 7L12 13L2 7"/>
+                      </svg>
+                    </span>
+                    <h3 class="contact-card-title contact-email-heading">E-mail</h3>
+                  </div>
+
+                  <div class="contact-protected-mail" id="protected-mail-display" aria-live="polite">
+                    <button type="button" class="contact-reveal-btn" id="reveal-email-btn">
+                      <span aria-hidden="true">✦</span>
+                      <span data-i18n="contact_reveal_mail">Afficher l’adresse e-mail</span>
+                    </button>
+                  </div>
+
+                  <div class="contact-email-actions">
+                    <button type="button" class="contact-btn contact-btn-primary" id="compose-email-btn">
+                      <span data-i18n="contact_send_mail">Envoyer un mail</span>
+                      <span aria-hidden="true">↗</span>
+                    </button>
+                    <button type="button" class="contact-btn contact-btn-ghost" id="copy-email-btn">
+                      <span id="copy-email-label" data-i18n="contact_copy">Copier l’adresse</span>
+                    </button>
+                  </div>
+                </div>
+
+                <!-- LinkedIn -->
+                <a href="https://www.linkedin.com/in/camille-monier-0578b732b/" target="_blank" rel="noopener noreferrer" class="contact-social-card">
+                  <div class="contact-social-left">
+                    <span class="contact-icon" aria-hidden="true">
+                      <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M19 3A2 2 0 0 1 21 5V19A2 2 0 0 1 19 21H5A2 2 0 0 1 3 19V5A2 2 0 0 1 5 3H19M18.5 18.5V13.2A3.26 3.26 0 0 0 15.24 9.94C14.39 9.94 13.4 10.46 12.92 11.24V10.13H10.13V18.5H12.92V13.57C12.92 12.8 13.54 12.17 14.31 12.17A1.4 1.4 0 0 1 15.71 13.57V18.5H18.5M6.88 8.56A1.68 1.68 0 0 0 8.56 6.88C8.56 5.95 7.81 5.19 6.88 5.19A1.69 1.69 0 0 0 5.19 6.88C5.19 7.81 5.95 8.56 6.88 8.56M8.27 18.5V10.13H5.5V18.5H8.27Z"/>
+                      </svg>
+                    </span>
+                    <div class="contact-social-text">
+                      <h3 class="contact-social-name">LinkedIn</h3>
+                      <p class="contact-social-sub" data-i18n="contact_linkedin_desc">Réseau professionnel &amp; opportunités studio</p>
+                    </div>
+                  </div>
+                  <span class="contact-social-arrow" aria-hidden="true">↗</span>
+                </a>
+
+                <!-- ArtStation -->
+                <a href="https://www.artstation.com/swyliie" target="_blank" rel="noopener noreferrer" class="contact-social-card">
+                  <div class="contact-social-left">
+                    <span class="contact-icon" aria-hidden="true">
+                      <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M1.77 16.88L3.54 19.95C3.89 20.56 4.54 20.94 5.25 20.94H16.29L13.94 16.88H1.77ZM22.21 16.83C22.21 16.44 22.09 16.07 21.89 15.75L15.42 4.54C15.07 3.95 14.43 3.57 13.73 3.57H10.35L20.36 20.91L21.94 18.18C22.14 17.81 22.21 17.56 22.21 16.83ZM12.63 14.6L8.94 8.21L5.25 14.6H12.63Z"/>
+                      </svg>
+                    </span>
+                    <div class="contact-social-text">
+                      <h3 class="contact-social-name">ArtStation</h3>
+                      <p class="contact-social-sub" data-i18n="contact_artstation_desc">Portfolio complet</p>
+                    </div>
+                  </div>
+                  <span class="contact-social-arrow" aria-hidden="true">↗</span>
+                </a>
+
+                <!-- Ko-Fi (Freelance) -->
+                <a href="https://ko-fi.com/swyliie" target="_blank" rel="noopener noreferrer" class="contact-social-card contact-social-kofi">
+                  <div class="contact-social-left">
+                    <span class="contact-icon" aria-hidden="true">
+                      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M18 8h1a4 4 0 0 1 0 8h-1"/>
+                        <path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/>
+                        <path d="M9.5 11.8c.7-.7 1.8-.7 2.5 0 .7-.7 1.8-.7 2.5 0 .7.7.7 1.8 0 2.5L12 16.8l-2.5-2.5c-.7-.7-.7-1.8 0-2.5z" fill="currentColor" stroke="none"/>
+                      </svg>
+                    </span>
+                    <div class="contact-social-text">
+                      <div class="contact-social-title-row">
+                        <h3 class="contact-social-name">Ko-Fi</h3>
+                        <span class="contact-freelance-badge" data-i18n="contact_kofi_badge">Freelance</span>
+                      </div>
+                      <p class="contact-social-sub" data-i18n="contact_kofi_desc">Commandes d’illustrations &amp; soutien freelance</p>
+                    </div>
+                  </div>
+                  <span class="contact-social-arrow" aria-hidden="true">↗</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Vue Dossier Projet (Fiche technique + Curseur interactif de processus + Planches HD/MP4 + Projet suivant →→) -->
+  <div class="dossier-modal" id="dossier-modal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="dossier-title">
+    <div class="dossier-backdrop" data-dossier-close></div>
+
+    <div class="dossier-shell">
+      <header class="dossier-topbar">
+        <div class="dossier-index-status">
+          <span class="dossier-counter" id="dossier-counter">01 / 06</span>
+          <span class="dossier-dot" aria-hidden="true">•</span>
+          <span class="dossier-cat" id="dossier-cat">Illustration</span>
+        </div>
+
+        <button type="button" class="dossier-close-btn" id="dossier-close-btn" data-dossier-close>
+          <span data-i18n="dossier_close">Fermer</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M6 6L18 18M18 6L6 18"/>
+          </svg>
+        </button>
+      </header>
+
+      <div class="dossier-body">
+        <aside class="dossier-sidebar">
+          <div class="dossier-heading-block">
+            <h2 class="dossier-title" id="dossier-title">Illustration 01</h2>
+            <p class="dossier-desc" id="dossier-desc"></p>
+          </div>
+
+          <dl class="dossier-specs">
+            <div class="dossier-spec-row">
+              <dt data-i18n="spec_category">Catégorie</dt>
+              <dd id="dossier-spec-cat">Illustration</dd>
+            </div>
+            <div class="dossier-spec-row">
+              <dt data-i18n="spec_year">Année</dt>
+              <dd id="dossier-spec-year">2026</dd>
+            </div>
+            <div class="dossier-spec-row">
+              <dt data-i18n="spec_tools">Outils</dt>
+              <dd id="dossier-spec-tools">Clip Studio Paint</dd>
+            </div>
+          </dl>
+        </aside>
+
+        <div class="dossier-stream" id="dossier-stream">
+          <div id="dossier-plates-anchor" class="dossier-plates"></div>
+
+          <button
+            type="button"
+            class="dossier-next-arrow-btn"
+            id="dossier-next-btn"
+            aria-label="Projet suivant"
+            data-i18n-aria="aria_next_project"
+          >
+            <span aria-hidden="true">→</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Script local en chemin relatif (sans attribut type="module") -->
+  <script src="js/main.js"></script>
+  <!-- Lightbox plein écran pour les images du processus -->
+  <div class="process-lightbox" id="process-lightbox" aria-hidden="true" role="dialog" aria-modal="true">
+    <div class="process-lightbox-backdrop" data-lightbox-close></div>
+    <button type="button" class="process-lightbox-close" id="process-lightbox-close" data-lightbox-close aria-label="Fermer">
+      <span aria-hidden="true">✕</span>
+      <span data-i18n="dossier_close">Fermer</span>
+    </button>
+    <div class="process-lightbox-stage">
+      <img id="process-lightbox-img" src="" alt="" />
+      <div class="process-lightbox-caption" id="process-lightbox-caption"></div>
+    </div>
+  </div>
+</body>
+</html>
